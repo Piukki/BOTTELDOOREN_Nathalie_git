@@ -9,30 +9,45 @@ class_name Fish
 @export var fish_texture : Texture2D
 @export var skeleton_texture : Texture2D
 
+# test
+var tween : Tween
+
 func _ready() -> void:
 	sprite_2d.texture = fish_texture
+	move_fish()
 
-# signal
+# signals
 signal on_collision_entered(fish : Fish)
 signal add_fish_points(score: int)
 
-
-func _physics_process(delta: float) -> void:
-	position.x += delta * speed
-
+#func _physics_process(delta: float) -> void:
+#	#position.x += delta * speed
+#		pass
+	
 # collision des poissons avec le chat
 # le signal quand on touche le chat qui est un CharacterBody2D et non pas un area
-func _on_body_entered(_body: Node2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
+	if body is CatCharacter:
 	# on emet le signal de lui même, le poisson
-	on_collision_entered.emit(self)
+		on_collision_entered.emit(self)
 	# ajouter des points
-	add_fish_points.emit(score)
+		add_fish_points.emit(score)
 	# pour arrêter le physics process et faire quelque chose
-	set_physics_process(false)
-	sprite_2d.texture = skeleton_texture
+		set_physics_process(false)
+	# change la texture de mon poisson en squelette
+		sprite_2d.texture = skeleton_texture
 	# pour jouer le son à la collision
-	audio_stream_player_2d.play()
+		audio_stream_player_2d.play()
 	# on attends que le son ai fini de jouer avant de passer à la suite
-	await audio_stream_player_2d.finished
-	queue_free()
+		await audio_stream_player_2d.finished
+		queue_free()
+
+func move_fish() -> void:
+	#test tween, j'aurais voulu faire un flip_h mais après 150 essais, je trouve pas, je laisse ça de côté
+	tween = create_tween()
+	tween.set_loops()
+	var original_position = sprite_2d.position
+	var target_position = original_position + Vector2(25, 0)
+	tween.tween_property(sprite_2d, "position", target_position, 0.5)
+	tween.tween_property(sprite_2d, "position", original_position, 0.5)
 	

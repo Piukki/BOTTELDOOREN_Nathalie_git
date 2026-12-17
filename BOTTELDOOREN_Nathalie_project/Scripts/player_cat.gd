@@ -14,7 +14,6 @@ func _physics_process(delta: float) -> void:
 		
 	# gestion du saut
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		animated_sprite_2d.play("Jump")
 		velocity.y = JUMP_VELOCITY
 		
 	# récupérer les input pour aller dans la direction voulue
@@ -41,7 +40,6 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.play("Idle")
 	
 	# gestion du débordement, pour que le chat ne dépasse pas l'écran à gauche et à droite
-	
 	# On récupère le rectangle de jeu, le viewport
 	var screen : Rect2 = get_viewport_rect()
 	
