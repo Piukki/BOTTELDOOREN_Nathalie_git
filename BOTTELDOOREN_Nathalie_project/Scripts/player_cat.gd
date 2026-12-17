@@ -2,23 +2,22 @@ extends CharacterBody2D
 class_name CatCharacter
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-@export var SPEED = 300.0
+@export var SPEED: float = 300.0
+@export var margin: float = 23.0
 const JUMP_VELOCITY = -400.0
 
-
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	# ajout de la gravité
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
 
-	# Handle jump.
+	# gestion du saut
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		animated_sprite_2d.play("Jump")
 		velocity.y = JUMP_VELOCITY
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	# récupérer les input pour aller dans la direction voulue
 	var direction := Input.get_axis("move_left", "move_right")
 	
 	if direction:
@@ -27,7 +26,6 @@ func _physics_process(delta: float) -> void:
 		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-
 	move_and_slide()
 	
 	# Ici j'ajoute les animations avec des conditions
@@ -41,3 +39,11 @@ func _physics_process(delta: float) -> void:
 	# sinon il est juste idle
 	else:
 		animated_sprite_2d.play("Idle")
+	
+	# gestion du débordement, pour que le chat ne dépasse pas l'écran à gauche et à droite
+	
+	# On récupère le rectangle de jeu, le viewport
+	var screen : Rect2 = get_viewport_rect()
+	
+	# on force la position x du chat à rester entre le bord gauche + margin et droite - margin de l'écran
+	position.x = clampf(position.x, screen.position.x + margin, screen.end.x - margin)
