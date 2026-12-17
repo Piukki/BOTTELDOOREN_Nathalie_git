@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bnfnx4otd13hp"]
 
 [ext_resource type="Texture2D" uid="uid://cf4o0wx56205b" path="res://Assets/Sprite/Cat/Idle (1).png" id="1_h1g3a"]
+[ext_resource type="Script" uid="uid://b2m7qi613akf8" path="res://Scripts/player_cat.gd" id="1_mtr0m"]
 [ext_resource type="Texture2D" uid="uid://pfb46s8gebf7" path="res://Assets/Sprite/Cat/Idle (2).png" id="2_mtr0m"]
 [ext_resource type="Texture2D" uid="uid://cwammapb1fled" path="res://Assets/Sprite/Cat/Idle (3).png" id="3_pnqty"]
 [ext_resource type="Texture2D" uid="uid://ddxoffg1qjetn" path="res://Assets/Sprite/Cat/Idle (4).png" id="4_d1j41"]
@@ -169,15 +170,18 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_atgap"]
-radius = 166.97
-height = 475.95
+radius = 73.54
+height = 236.77
 
 [node name="player_cat" type="CharacterBody2D" unique_id=336967530]
+script = ExtResource("1_mtr0m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=888446629]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_826ae")
-animation = &"Walk"
-frame_progress = 0.5232049
+animation = &"Idle"
+frame = 3
+frame_progress = 0.17978023
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=547767070]
 shape = SubResource("CapsuleShape2D_atgap")
