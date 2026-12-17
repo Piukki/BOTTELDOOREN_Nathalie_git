@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://1g6qvphuifxu"]
+
+[ext_resource type="Script" uid="uid://c3ypmg53ky10j" path="res://Scripts/hud.gd" id="1_e0onf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1042575296]
+script = ExtResource("1_e0onf")
+
+[node name="LabelPoints" type="Label" parent="." unique_id=2012745397]
+offset_left = 1002.0
+offset_top = 2.0
+offset_right = 1125.0
+offset_bottom = 57.0
+text = "Points : 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelLives" type="Label" parent="." unique_id=351753955]
+offset_left = 142.0
+offset_top = 60.0
+offset_right = 182.0
+offset_bottom = 83.0
