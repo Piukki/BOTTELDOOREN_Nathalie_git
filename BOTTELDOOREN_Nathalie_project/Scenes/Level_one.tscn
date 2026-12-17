@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://bnfnx4otd13hp" path="res://Scenes/player_cat.tscn" id="1_0oxdh"]
 [ext_resource type="Script" uid="uid://dd57qjfiafgra" path="res://Scripts/level_one.gd" id="1_nwtn1"]
 [ext_resource type="PackedScene" uid="uid://1j7avlw6e1a2" path="res://Scenes/fish.tscn" id="2_lswld"]
+[ext_resource type="Texture2D" uid="uid://cu38l7q13se5s" path="res://Assets/Sprite/Fishes/fish_green.png" id="3_bw3xg"]
+[ext_resource type="Texture2D" uid="uid://cvya5rhjdm6fm" path="res://Assets/Sprite/Fishes/fish_blue.png" id="3_ho0gs"]
+[ext_resource type="Texture2D" uid="uid://soe760wsy2hc" path="res://Assets/Sprite/Fishes/fish_blue_skeleton.png" id="4_bw3xg"]
+[ext_resource type="Texture2D" uid="uid://dbcevlgmshjfn" path="res://Assets/Sprite/Fishes/fish_green_skeleton.png" id="6_e4asb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0oxdh"]
 size = Vector2(1200, 20)
@@ -21,9 +25,10 @@ position = Vector2(50, 603)
 
 [node name="Fish" parent="." unique_id=1317364508 instance=ExtResource("2_lswld")]
 position = Vector2(249, 617)
+fish_texture = ExtResource("3_ho0gs")
+skeleton_texture = ExtResource("4_bw3xg")
 
-[node name="Fish2" parent="." unique_id=313017059 instance=ExtResource("2_lswld")]
-position = Vector2(454, 536)
-
-[node name="Fish3" parent="." unique_id=2132533069 instance=ExtResource("2_lswld")]
-position = Vector2(690, 617)
+[node name="Fish2" parent="." unique_id=863654072 instance=ExtResource("2_lswld")]
+position = Vector2(413, 554)
+fish_texture = ExtResource("3_bw3xg")
+skeleton_texture = ExtResource("6_e4asb")
