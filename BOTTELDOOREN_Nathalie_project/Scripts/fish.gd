@@ -11,6 +11,7 @@ class_name Fish
 
 # signal
 signal on_collision_entered(fish : Fish)
+signal add_fish_points(score: int)
 
 
 func _physics_process(delta: float) -> void:
@@ -18,9 +19,17 @@ func _physics_process(delta: float) -> void:
 
 # collision des poissons avec le chat
 # le signal quand on touche le chat qui est un CharacterBody2D et non pas un area
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body: Node2D) -> void:
 	# on emet le signal de lui même, le poisson
 	on_collision_entered.emit(self)
+	# ajouter des points
+	add_fish_points.emit(score)
+	# pour arrêter le physics process et faire quelque chose
+	set_physics_process(false)
+	
 	# pour jouer le son à la collision
 	audio_stream_player_2d.play()
+	# on attends que le son ai fini de jouer avant de passer à la suite
+	await audio_stream_player_2d.finished
+	queue_free()
 	
