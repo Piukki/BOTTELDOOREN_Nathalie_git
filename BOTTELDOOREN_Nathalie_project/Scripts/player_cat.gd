@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name CatCharacter
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+# Parameters
 @export var SPEED: float = 300.0
 @export var margin: float = 23.0
 const JUMP_VELOCITY = -400.0
@@ -11,12 +12,11 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
-
 	# gestion du saut
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		animated_sprite_2d.play("Jump")
 		velocity.y = JUMP_VELOCITY
-
+		
 	# récupérer les input pour aller dans la direction voulue
 	var direction := Input.get_axis("move_left", "move_right")
 	

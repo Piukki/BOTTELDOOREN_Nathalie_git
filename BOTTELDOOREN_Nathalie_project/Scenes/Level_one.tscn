@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://ja1ad5rj4sng"]
 
 [ext_resource type="PackedScene" uid="uid://bnfnx4otd13hp" path="res://Scenes/player_cat.tscn" id="1_0oxdh"]
+[ext_resource type="Script" uid="uid://dd57qjfiafgra" path="res://Scripts/level_one.gd" id="1_nwtn1"]
+[ext_resource type="PackedScene" uid="uid://1j7avlw6e1a2" path="res://Scenes/fish.tscn" id="2_lswld"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0oxdh"]
 size = Vector2(1200, 20)
 
-[node name="Node2D" type="Node2D" unique_id=792987031]
+[node name="Main" type="Node2D" unique_id=792987031]
+script = ExtResource("1_nwtn1")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1267414134]
 position = Vector2(580, 660)
@@ -14,4 +17,13 @@ position = Vector2(580, 660)
 shape = SubResource("RectangleShape2D_0oxdh")
 
 [node name="player_cat" parent="." unique_id=336967530 instance=ExtResource("1_0oxdh")]
-position = Vector2(71, 548)
+position = Vector2(50, 603)
+
+[node name="Fish" parent="." unique_id=1317364508 instance=ExtResource("2_lswld")]
+position = Vector2(249, 617)
+
+[node name="Fish2" parent="." unique_id=313017059 instance=ExtResource("2_lswld")]
+position = Vector2(454, 536)
+
+[node name="Fish3" parent="." unique_id=2132533069 instance=ExtResource("2_lswld")]
+position = Vector2(690, 617)
