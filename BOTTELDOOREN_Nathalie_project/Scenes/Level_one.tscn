@@ -2,7 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://bnfnx4otd13hp" path="res://Scenes/player_cat.tscn" id="1_0oxdh"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0oxdh"]
+size = Vector2(1200, 20)
+
 [node name="Node2D" type="Node2D" unique_id=792987031]
 
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1267414134]
+position = Vector2(580, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=566702037]
+shape = SubResource("RectangleShape2D_0oxdh")
+
 [node name="player_cat" parent="." unique_id=336967530 instance=ExtResource("1_0oxdh")]
-position = Vector2(223, 244)
+position = Vector2(71, 548)
