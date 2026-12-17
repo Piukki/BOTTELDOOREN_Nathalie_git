@@ -10,16 +10,17 @@ class_name Fish
 @export var score : int = 1
 
 # signal
-signal on_collision_entered(instanceID : int)
+signal on_collision_entered(fish : Fish)
 
 
 func _physics_process(delta: float) -> void:
 	position.x += delta * speed
 
 # collision des poissons avec le chat
-# le signal quand on touche le chat qui est un CharacterBody2D
+# le signal quand on touche le chat qui est un CharacterBody2D et non pas un area
 func _on_body_entered(body: Node2D) -> void:
+	# on emet le signal de lui même, le poisson
 	on_collision_entered.emit(self)
+	# pour jouer le son à la collision
 	audio_stream_player_2d.play()
-	print("poisson touché")
 	
