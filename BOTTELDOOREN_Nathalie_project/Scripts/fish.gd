@@ -4,7 +4,7 @@ class_name Fish
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 # Param
-@export var speed : float = 50.0
+#@export var speed : float = 10.0
 @export var score : int = 1
 @export var fish_texture : Texture2D
 @export var skeleton_texture : Texture2D
@@ -43,11 +43,19 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 
 func move_fish() -> void:
-	#test tween, j'aurais voulu faire un flip_h mais après 150 essais, je trouve pas, je laisse ça de côté
+	#tween pour faire bouger mes poissons en continu dans un sens puis l'autre
 	tween = create_tween()
 	tween.set_loops()
 	var original_position = sprite_2d.position
 	var target_position = original_position + Vector2(25, 0)
+
 	tween.tween_property(sprite_2d, "position", target_position, 0.5)
+	# interval pour ajouter un petit délais avant qu'il ne se retourne
+	tween.tween_interval(1.0)
+	# le callback pour modifier ma méthode de flip à ce moment la
+	tween.tween_callback(func(): sprite_2d.flip_h = true)
+
 	tween.tween_property(sprite_2d, "position", original_position, 0.5)
+	tween.tween_interval(1.0)
+	tween.tween_callback(func(): sprite_2d.flip_h = false)
 	
