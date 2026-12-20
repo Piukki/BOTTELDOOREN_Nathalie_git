@@ -5,10 +5,16 @@ class_name CatCharacter
 # Parameters
 @export var SPEED: float = 300.0
 @export var margin: float = 23.0
-const JUMP_VELOCITY = -400.0
+var start_position: Vector2
+var lives : int = 3
+const JUMP_VELOCITY = -550.0
+
+# j'initialise ici ma variable start_position sinon elle vaut 0,0
+func _ready() -> void:
+	start_position = position
 
 func _physics_process(delta: float) -> void:
-	# ajout de la gravité
+	# ajout de la gravité si pas au sol
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
@@ -43,3 +49,10 @@ func cat_animations(direction : float) -> void:
 	# sinon il est juste idle
 	else:
 		animated_sprite_2d.play("Idle")
+		
+func return_to_start_position() -> void:
+	position = start_position
+	velocity = Vector2.ZERO
+
+func remove_life() -> void:
+	lives -= 1
