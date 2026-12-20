@@ -13,6 +13,7 @@ class_name Fish
 var tween : Tween
 
 func _ready() -> void:
+	#pour appliquer la nouvelle texture a mes poissons dans la scène
 	sprite_2d.texture = fish_texture
 	move_fish()
 

@@ -170,14 +170,14 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_atgap"]
-radius = 36.31
-height = 94.26
+radius = 23.0
+height = 70.0
 
 [node name="player_cat" type="CharacterBody2D" unique_id=336967530]
 script = ExtResource("1_mtr0m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=888446629]
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.16, 0.16)
 sprite_frames = SubResource("SpriteFrames_826ae")
 animation = &"Walk"
 
