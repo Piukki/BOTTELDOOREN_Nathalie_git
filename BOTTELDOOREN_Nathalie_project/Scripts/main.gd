@@ -3,17 +3,21 @@ extends Node2D
 @onready var player_cat: CatCharacter = $player_cat
 @onready var hud: HUD = $HUD
 @onready var audio_death_zone: AudioStreamPlayer2D = $DeathZone/AudioDeathZone
+@onready var audio_finish: AudioStreamPlayer2D = $Finish/AudioFinish
+
 
 var points : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# boucle pour récupérer chaque poisson de ma scène
+	# boucle pour récupérer chaque enfant de ma scène
 	for child in get_children():
+		# si l'enfant est un poisson
 		if child is Fish:
 			child.on_collision_entered.connect(on_character_collided)
 			child.add_fish_points.connect(add_points)
-	
+	# connecter le signal de mon chat
+	player_cat.on_cat_death.connect(if_cat_death)
 	# Mettre a jour le hud
 	update_hud()
 	
@@ -27,6 +31,7 @@ func add_points(points_to_add: int):
 func update_hud():
 	hud.update_points(points)
 	hud.update_lives(player_cat.lives)
+	
 
 func _on_death_zone_body_entered(body: Node2D) -> void:
 	if body is CatCharacter:
@@ -35,4 +40,13 @@ func _on_death_zone_body_entered(body: Node2D) -> void:
 		player_cat.remove_life()
 		player_cat.return_to_start_position()
 		update_hud()
-	
+
+func _on_level_finished_body_entered(body: Node2D) -> void:
+	if body is CatCharacter:
+		audio_finish.play()
+		await audio_finish.finished
+		print("Niveau terminé")
+
+# si le chat est mot, on affiche le game over du hud
+func if_cat_death() -> void:
+		hud.show_game_over()

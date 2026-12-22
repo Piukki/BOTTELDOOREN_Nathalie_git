@@ -18,12 +18,17 @@
 [ext_resource type="Texture2D" uid="uid://eyv2nkkpm6r" path="res://Assets/Sprite/Fishes/fish_brown.png" id="16_hpc6h"]
 [ext_resource type="PackedScene" uid="uid://blmt1ksj354nj" path="res://Scenes/level_one.tscn" id="16_k12tt"]
 [ext_resource type="AudioStream" uid="uid://didim7tanux07" path="res://Assets/Sound/error_008.ogg" id="17_b3802"]
+[ext_resource type="AudioStream" uid="uid://b5dghkbapq6mp" path="res://Assets/Sound/confirmation_001.ogg" id="19_fevyy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uy5d4"]
 size = Vector2(1266, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1bgf"]
 size = Vector2(1172, 20)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fccik"]
+radius = 31.95
+height = 122.4
 
 [node name="Main" type="Node2D" unique_id=792987031]
 script = ExtResource("1_k12tt")
@@ -77,11 +82,21 @@ shape = SubResource("RectangleShape2D_uy5d4")
 
 [node name="level_one" parent="." unique_id=978542967 instance=ExtResource("16_k12tt")]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1700421953]
+[node name="CeilingZone" type="StaticBody2D" parent="." unique_id=1700421953]
 position = Vector2(0, -7)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1413216971]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CeilingZone" unique_id=1413216971]
 position = Vector2(576, -15)
 shape = SubResource("RectangleShape2D_h1bgf")
 
+[node name="Finish" type="Area2D" parent="." unique_id=689165620]
+
+[node name="CollisionFinish" type="CollisionShape2D" parent="Finish" unique_id=1724297933]
+position = Vector2(1339, 518)
+shape = SubResource("CapsuleShape2D_fccik")
+
+[node name="AudioFinish" type="AudioStreamPlayer2D" parent="Finish" unique_id=1039478869]
+stream = ExtResource("19_fevyy")
+
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
+[connection signal="body_entered" from="Finish" to="." method="_on_level_finished_body_entered"]

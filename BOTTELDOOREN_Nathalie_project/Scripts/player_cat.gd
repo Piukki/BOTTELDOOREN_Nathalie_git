@@ -9,7 +9,7 @@ var start_position: Vector2
 var lives : int = 3
 const JUMP_VELOCITY = -550.0
 
-signal on_death
+signal on_cat_death
 
 # j'initialise ici ma variable start_position sinon elle vaut 0,0
 func _ready() -> void:
@@ -59,5 +59,8 @@ func return_to_start_position() -> void:
 func remove_life() -> void:
 	lives -= 1
 	if lives <= 0:
-		on_death.emit()
+		# j'envoie un signal, la vie est à 0
+		on_cat_death.emit()
+		animated_sprite_2d.hide()
+		set_physics_process(false)
 		print("vie a 0")
