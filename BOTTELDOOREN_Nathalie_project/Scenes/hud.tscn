@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://1g6qvphuifxu"]
 
 [ext_resource type="Script" uid="uid://c3ypmg53ky10j" path="res://Scripts/hud.gd" id="1_e0onf"]
+[ext_resource type="Texture2D" uid="uid://d1e0lodrwvjdc" path="res://Assets/Level/hudHeart_full.png" id="2_fccik"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1042575296]
 script = ExtResource("1_e0onf")
@@ -15,13 +16,28 @@ text = "Points : 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LabelLives" type="Label" parent="." unique_id=351753955]
-offset_left = 30.0
-offset_top = 2.0
-offset_right = 133.0
-offset_bottom = 45.0
-theme_override_colors/font_color = Color(0, 1, 0, 1)
-theme_override_font_sizes/font_size = 18
-text = "Vie : "
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="LivesContainer" type="HBoxContainer" parent="." unique_id=732758239]
+offset_left = 9.0
+offset_top = 8.0
+offset_right = 131.0
+offset_bottom = 46.0
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0.025, -0.005)
+
+[node name="TextureRect" type="TextureRect" parent="LivesContainer" unique_id=223555056]
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_fccik")
+expand_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="LivesContainer" unique_id=286432665]
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_fccik")
+expand_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="LivesContainer" unique_id=1566274797]
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_fccik")
+expand_mode = 3

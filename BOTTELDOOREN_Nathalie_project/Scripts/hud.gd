@@ -3,10 +3,13 @@ class_name HUD
 
 ## scene elements
 @onready var label_points: Label = $LabelPoints
-@onready var label_lives: Label = $LabelLives
+@onready var lives_container: HBoxContainer = $LivesContainer
+
 
 func update_points(new_points : int) -> void:
 	label_points.text = "Points : %d" %new_points
 
 func update_lives(new_life : int) -> void:
-	label_lives.text = "Vie : %d" %new_life
+	for i in lives_container.get_child_count():
+		lives_container.get_child(i).visible = i < new_life
+		
