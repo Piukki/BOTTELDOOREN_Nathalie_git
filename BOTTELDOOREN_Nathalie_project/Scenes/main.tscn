@@ -28,10 +28,10 @@ size = Vector2(1172, 20)
 [node name="Main" type="Node2D" unique_id=792987031]
 script = ExtResource("1_k12tt")
 
-[node name="HUD" parent="." unique_id=1042575296 instance=ExtResource("2_h1bgf")]
-
 [node name="player_cat" parent="." unique_id=336967530 instance=ExtResource("3_b3802")]
 position = Vector2(34, 542)
+
+[node name="HUD" parent="." unique_id=1042575296 instance=ExtResource("2_h1bgf")]
 
 [node name="Fish" parent="." unique_id=1317364508 instance=ExtResource("4_fevyy")]
 position = Vector2(111, 200)
@@ -50,7 +50,7 @@ fish_texture = ExtResource("9_3pmx8")
 skeleton_texture = ExtResource("10_u50mg")
 
 [node name="Fish4" parent="." unique_id=530953658 instance=ExtResource("4_fevyy")]
-position = Vector2(668, 171)
+position = Vector2(464, 108)
 fish_texture = ExtResource("11_cbgmd")
 skeleton_texture = ExtResource("12_1w6v2")
 
@@ -60,7 +60,7 @@ fish_texture = ExtResource("13_ueoa1")
 skeleton_texture = ExtResource("14_6vcvc")
 
 [node name="Fish6" parent="." unique_id=1697203103 instance=ExtResource("15_7k868")]
-position = Vector2(1082, 556)
+position = Vector2(1147, 556)
 fish_texture = ExtResource("16_hpc6h")
 skeleton_texture = ExtResource("14_6vcvc")
 
