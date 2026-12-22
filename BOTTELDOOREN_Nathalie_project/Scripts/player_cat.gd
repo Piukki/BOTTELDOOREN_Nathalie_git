@@ -3,11 +3,13 @@ class_name CatCharacter
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 # Parameters
-@export var SPEED: float = 300.0
+@export var speed: float = 300.0
 @export var margin: float = 23.0
 var start_position: Vector2
 var lives : int = 3
 const JUMP_VELOCITY = -550.0
+
+signal on_death
 
 # j'initialise ici ma variable start_position sinon elle vaut 0,0
 func _ready() -> void:
@@ -26,10 +28,10 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * speed
 		animated_sprite_2d.flip_h = direction < 0
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, speed)
 	move_and_slide()
 	cat_animations(direction)
 	# gestion du débordement, pour que le chat ne dépasse pas l'écran à gauche et à droite
@@ -56,3 +58,6 @@ func return_to_start_position() -> void:
 
 func remove_life() -> void:
 	lives -= 1
+	if lives <= 0:
+		on_death.emit()
+		print("vie a 0")

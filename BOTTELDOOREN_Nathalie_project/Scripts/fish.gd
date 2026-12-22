@@ -31,7 +31,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is CatCharacter:
 	# on emet le signal de lui même, le poisson
 		on_collision_entered.emit(self)
-	# ajouter des points
+	# ajouter des points et envoyer le signal
 		add_fish_points.emit(score)
 	# pour arrêter le physics process et faire quelque chose
 		set_physics_process(false)
