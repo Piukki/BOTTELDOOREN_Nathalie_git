@@ -4,6 +4,7 @@ extends Node2D
 @onready var hud: HUD = $HUD
 @onready var audio_death_zone: AudioStreamPlayer2D = $DeathZone/AudioDeathZone
 @onready var audio_finish: AudioStreamPlayer2D = $Finish/AudioFinish
+@onready var death_sound: AudioStreamPlayer2D = $DeathZone/DeathSound
 
 
 var points : int = 0
@@ -32,7 +33,6 @@ func update_hud():
 	hud.update_points(points)
 	hud.update_lives(player_cat.lives)
 	
-
 func _on_death_zone_body_entered(body: Node2D) -> void:
 	if body is CatCharacter:
 		audio_death_zone.play()
@@ -45,8 +45,9 @@ func _on_level_finished_body_entered(body: Node2D) -> void:
 	if body is CatCharacter:
 		audio_finish.play()
 		await audio_finish.finished
-		print("Niveau terminé")
+		hud.show_level_finished()
 
-# si le chat est mot, on affiche le game over du hud
+# si le chat est mort, on affiche le game over du hud
 func if_cat_death() -> void:
+		death_sound.play()
 		hud.show_game_over()

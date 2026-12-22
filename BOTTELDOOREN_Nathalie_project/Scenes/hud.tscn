@@ -78,3 +78,38 @@ text = "GAME OVER"
 [node name="Rejouer" type="Button" parent="GameOver/VBoxContainer" unique_id=735601780]
 layout_mode = 2
 text = "Rejouer"
+
+[node name="LevelFinished" type="ColorRect" parent="." unique_id=709884812]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5225907, 0.86160195, 0.6317052, 0.5372549)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelFinished" unique_id=663345850]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -29.0
+offset_right = 34.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level Finished" type="Label" parent="LevelFinished/VBoxContainer" unique_id=752468928]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Niveau terminé !"
+
+[node name="Rejouer" type="Button" parent="LevelFinished/VBoxContainer" unique_id=1531991966]
+layout_mode = 2
+text = "Rejouer"
+
+[connection signal="pressed" from="GameOver/VBoxContainer/Rejouer" to="." method="_on_rejouer_pressed"]
+[connection signal="pressed" from="LevelFinished/VBoxContainer/Rejouer" to="." method="_on_rejouer_pressed"]

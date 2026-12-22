@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://eyv2nkkpm6r" path="res://Assets/Sprite/Fishes/fish_brown.png" id="16_hpc6h"]
 [ext_resource type="PackedScene" uid="uid://blmt1ksj354nj" path="res://Scenes/level_one.tscn" id="16_k12tt"]
 [ext_resource type="AudioStream" uid="uid://didim7tanux07" path="res://Assets/Sound/error_008.ogg" id="17_b3802"]
+[ext_resource type="AudioStream" uid="uid://cyhsbcovsj47k" path="res://Assets/Sound/minimize_006.ogg" id="18_hibaj"]
 [ext_resource type="AudioStream" uid="uid://b5dghkbapq6mp" path="res://Assets/Sound/confirmation_001.ogg" id="19_fevyy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uy5d4"]
@@ -79,6 +80,9 @@ stream = ExtResource("17_b3802")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1331464073]
 position = Vector2(-0.14831543, 0.13696289)
 shape = SubResource("RectangleShape2D_uy5d4")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="DeathZone" unique_id=82864737]
+stream = ExtResource("18_hibaj")
 
 [node name="level_one" parent="." unique_id=978542967 instance=ExtResource("16_k12tt")]
 
