@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cnyjvlblctjwt"]
+
+[ext_resource type="PackedScene" uid="uid://1j7avlw6e1a2" path="res://Scenes/fish.tscn" id="1_fc4fu"]
+[ext_resource type="Texture2D" uid="uid://eyv2nkkpm6r" path="res://Assets/Sprite/Fishes/fish_brown.png" id="2_5ptah"]
+[ext_resource type="Script" uid="uid://bow2nbeckf87d" path="res://Scripts/fish_brown.gd" id="2_cnxvi"]
+[ext_resource type="AudioStream" uid="uid://ty5l8xplgl2p" path="res://Assets/Sound/maximize_006.ogg" id="3_5ptah"]
+
+[node name="Fish_Brown" unique_id=1317364508 instance=ExtResource("1_fc4fu")]
+script = ExtResource("2_cnxvi")
+
+[node name="Sprite2D" parent="." index="1" unique_id=1845881192]
+texture = ExtResource("2_5ptah")
+
+[node name="AudioStreamPlayer2D" parent="." index="2" unique_id=2080782139]
+stream = ExtResource("3_5ptah")
