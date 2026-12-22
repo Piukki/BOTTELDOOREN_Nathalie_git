@@ -21,10 +21,6 @@ func _ready() -> void:
 signal on_collision_entered(fish : Fish)
 signal add_fish_points(score: int)
 
-#func _physics_process(delta: float) -> void:
-#	#position.x += delta * speed
-#		pass
-	
 # collision des poissons avec le chat
 # le signal quand on touche le chat qui est un CharacterBody2D et non pas un area
 func _on_body_entered(body: Node2D) -> void:
@@ -33,8 +29,6 @@ func _on_body_entered(body: Node2D) -> void:
 		on_collision_entered.emit(self)
 	# ajouter des points et envoyer le signal
 		add_fish_points.emit(score)
-	# pour arrêter le physics process et faire quelque chose
-		set_physics_process(false)
 	# change la texture de mon poisson en squelette
 		sprite_2d.texture = skeleton_texture
 	# pour jouer le son à la collision
