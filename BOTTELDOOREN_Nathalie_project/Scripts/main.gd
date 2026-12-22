@@ -6,7 +6,6 @@ extends Node2D
 @onready var audio_finish: AudioStreamPlayer2D = $Finish/AudioFinish
 @onready var death_sound: AudioStreamPlayer2D = $DeathZone/DeathSound
 
-
 var points : int = 0
 
 # Called when the node enters the scene tree for the first time.

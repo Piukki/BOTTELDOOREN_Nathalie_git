@@ -4,12 +4,9 @@ class_name Fish
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 # Param
-#@export var speed : float = 10.0
 @export var score : int = 1
 @export var fish_texture : Texture2D
 @export var skeleton_texture : Texture2D
-
-# test
 var tween : Tween
 
 func _ready() -> void:
@@ -25,7 +22,7 @@ signal add_fish_points(score: int)
 # le signal quand on touche le chat qui est un CharacterBody2D et non pas un area
 func _on_body_entered(body: Node2D) -> void:
 	if body is CatCharacter:
-	# on emet le signal de lui même, le poisson
+	# on emet le signal du poisson qui entre en collision
 		on_collision_entered.emit(self)
 	# ajouter des points et envoyer le signal
 		add_fish_points.emit(score)
@@ -49,7 +46,7 @@ func move_fish() -> void:
 	tween.tween_interval(1.0)
 	# le callback pour modifier ma méthode de flip à ce moment la
 	tween.tween_callback(func(): sprite_2d.flip_h = true)
-
+	
 	tween.tween_property(sprite_2d, "position", original_position, 0.5)
 	tween.tween_interval(1.0)
 	tween.tween_callback(func(): sprite_2d.flip_h = false)

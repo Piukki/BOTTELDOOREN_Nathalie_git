@@ -5,8 +5,8 @@ class_name CatCharacter
 # Parameters
 @export var speed: float = 300.0
 @export var margin: float = 23.0
+@export var lives : int = 3
 var start_position: Vector2
-var lives : int = 3
 const JUMP_VELOCITY = -550.0
 
 signal on_cat_death
@@ -63,4 +63,3 @@ func remove_life() -> void:
 		on_cat_death.emit()
 		animated_sprite_2d.hide()
 		set_physics_process(false)
-		print("vie a 0")
